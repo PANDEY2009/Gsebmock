@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2563eb" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GSEB Commerce" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="canonical" href="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GSEB Commerce — MCQ टेस्ट स्टूडियो" />
+  <meta property="og:url" content="" />
+  <meta property="og:title" content="GSEB Commerce — सांख्यिकी, अकाउंट्स, अर्थशास्त्र एवं B.A. MCQ टेस्ट स्टूडियो (GSEB)" />
+  <meta property="og:description" content="GSEB कक्षा 12 हिंदी माध्यम के सभी 4 विषयों (556 MCQ, 500 1-वाक्य, सूत्र संग्रह, लाइव छात्र चर्चा व साप्ताहिक स्कोरबोर्ड) का मुफ्त वेब ऐप।" />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <title>GSEB Commerce — सांख्यिकी, अकाउंट्स, अर्थशास्त्र एवं B.A. MCQ टेस्ट स्टूडियो (GSEB)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Vercel Web Analytics: plain HTML setup -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <!-- AUTHENTICATION GATE (Locked until Google or Email Sign-In) -->
+  <section id="auth-gate" class="auth-gate" aria-label="लॉगिन और साइन-अप">
+    <div class="auth-card">
+      <div class="auth-top-bar">
+        <div class="brand" style="cursor:default;">
+          <span class="brand-badge">
+            <span>12</span>
+            <span class="pro-tag">PRO</span>
+          </span>
+          <span class="brand-text">
+            <strong>GSEB Commerce</strong>
+            <small>GSEB वाणिज्य · हिंदी माध्यम</small>
+          </span>
+        </div>
+        <button class="icon-btn" id="auth-theme-btn" type="button" title="थीम बदलें" aria-label="थीम बदलें">🌙</button>
+      </div>
+
+      <div class="auth-intro">
+        <h1>अपना अध्ययन खाता खोलें</h1>
+        <p class="muted-text">
+          सांख्यिकी (234 MCQ), अकाउंट्स (122 MCQ), अर्थशास्त्र (78 MCQ) और B.A. (122 MCQ) के टेस्ट देने व अपना स्कोर सुरक्षित रखने के लिए लॉगिन या नया खाता बनाएँ।
+        </p>
+        <div class="auth-feature-pills">
+          <span>📊 सांख्यिकी</span>
+          <span>📒 अकाउंट्स</span>
+          <span>📈 अर्थशास्त्र</span>
+          <span>🏢 B.A.</span>
+          <span>📲 वेब ऐप</span>
+          <span>☁️ क्लाउड सेव</span>
+        </div>
+      </div>
+
+      <div id="auth-loading-box" class="auth-loading">
+        <span class="auth-spinner" aria-hidden="true"></span>
+        <span>खाता सत्र की जाँच हो रही है...</span>
+      </div>
+
+      <div id="auth-setup-alert" class="auth-alert warn hidden"></div>
+
+      <div id="auth-form-area" class="hidden">
+        <button class="btn google-signin-btn" id="auth-google-btn" type="button">
+          <svg class="google-g-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+          </svg>
+          <span>Google से लॉगिन / साइन-अप करें</span>
+        </button>
+
+        <div class="auth-divider"><span>या अपने ईमेल द्वारा</span></div>
+
+        <div class="tab-bar auth-tabs">
+          <button class="tab-btn active" data-auth-tab="login" type="button">लॉगिन (Login)</button>
+          <button class="tab-btn" data-auth-tab="signup" type="button">नया खाता (Sign Up)</button>
+        </div>
+
+        <form id="auth-form" novalidate autocomplete="off">
+          <div class="ctrl-group hidden" id="auth-name-group" style="margin-bottom:10px;">
+            <label for="auth-name">पूरा नाम</label>
+            <input type="text" id="auth-name" placeholder="" autocomplete="off" />
+          </div>
+          <div class="ctrl-group" style="margin-bottom:10px;">
+            <label for="auth-email">ईमेल पता (Email)</label>
+            <input type="email" id="auth-email" placeholder="example@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="ctrl-group" style="margin-bottom:10px;">
+            <label for="auth-password">पासवर्ड (कम से कम 6 अक्षर)</label>
+            <div class="pass-wrap">
+              <input type="password" id="auth-password" placeholder="••••••" autocomplete="current-password" required />
+              <button type="button" class="pass-eye-btn" id="auth-eye-btn" aria-label="पासवर्ड दिखाएँ/छिपाएँ">👁</button>
+            </div>
+          </div>
+
+          <div id="auth-error" class="auth-alert err hidden" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="auth-submit-btn">
+            लॉगिन करें
+          </button>
+
+          <div class="auth-extra-row" id="auth-extra-row">
+            <button type="button" class="text-link-btn" id="auth-forgot-btn">
+              पासवर्ड भूल गए? ईमेल पर रीसेट लिंक भेजें
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-footer-note">
+        🔒 सभी छात्रों के टेस्ट स्कोर व प्रगति सुरक्षित रूप से क्लाउड डेटाबेस में एक स्थान पर सेव रहते हैं।
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell hidden" id="app-shell">
+    <!-- Top Header (Clean App Bar: GSEB Commerce Brand + Three-Dot Menu) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="brand-home-btn" type="button" title="होम पर जाएँ">
+          <span class="brand-badge">
+            <span>12</span>
+            <span class="pro-tag">PRO</span>
+          </span>
+          <span class="brand-text">
+            <strong>GSEB Commerce</strong>
+            <small>GSEB वाणिज्य · हिंदी माध्यम</small>
+          </span>
+        </button>
+
+        <div class="topbar-right">
+          <span class="net-status-pill hidden" id="net-status-pill" title="इंटरनेट कनेक्शन स्थिति">📡 ऑफ़लाइन</span>
+          <div class="more-menu-wrap" id="more-menu-wrap">
+            <button class="more-menu-btn" id="more-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" title="मेन्यू और सेटिंग्स" aria-label="मेन्यू और सेटिंग्स खोलें">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="5.5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="18.5" r="2"/>
+              </svg>
+              <span class="more-menu-dot hidden" id="more-menu-dot"></span>
+            </button>
+
+            <div class="more-menu-dropdown hidden" id="more-menu-dropdown" role="menu" aria-label="ऐप मेन्यू">
+              <div class="more-user-header">
+                <div class="user-chip hidden" id="topbar-user-chip" role="button" tabindex="0" title="प्रोफ़ाइल व लॉगिन खाता खोलें">
+                  <span class="user-avatar" id="topbar-user-avatar">U</span>
+                  <span class="user-chip-info">
+                    <strong id="topbar-user-name">छात्र</strong>
+                    <small id="cloud-sync-badge">☁️ सिंक</small>
+                  </span>
+                </div>
+                <div class="more-user-badges">
+                  <button class="streak-pill" id="topbar-streak-pill" type="button" title="डेली लॉगिन स्ट्रीक व छात्र प्रोफ़ाइल देखें">
+                    <span>🔥</span>
+                    <span id="topbar-streak-text">1 दिन</span>
+                  </button>
+                  <div class="xp-pill" id="topbar-xp-pill" title="आपका रैंक व अनुभव अंक">
+                    <span class="xp-dot"></span>
+                    <span id="topbar-rank-text">0 XP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="more-section-label">अध्ययन अनुभाग</div>
+              <button class="more-item nav-btn" data-view="formulas" type="button" role="menuitem">
+                <span class="more-item-ico">📖</span>
+                <span class="more-item-lbl">सूत्र संग्रह (Formulas)</span>
+              </button>
+              <button class="more-item nav-btn" data-view="bank" type="button" role="menuitem">
+                <span class="more-item-ico">🔖</span>
+                <span class="more-item-lbl">सुधार बैंक (Saved)</span>
+                <span class="nav-pill" id="nav-bank-count">0</span>
+              </button>
+              <button class="more-item nav-btn" data-view="analytics" type="button" role="menuitem">
+                <span class="more-item-ico">📊</span>
+                <span class="more-item-lbl">प्रदर्शन व विश्लेषण</span>
+              </button>
+              <button class="more-item nav-btn hidden" id="nav-admin-btn" data-view="admin" type="button" role="menuitem">
+                <span class="more-item-ico">👨‍🎓</span>
+                <span class="more-item-lbl">छात्र डेटा (Admin)</span>
+              </button>
+
+              <div class="more-divider"></div>
+              <div class="more-section-label">ऐप व सहायता</div>
+              <button class="more-item pwa-install-btn hidden" id="pwa-install-btn" type="button" role="menuitem">
+                <span class="more-item-ico">📲</span>
+                <span class="more-item-lbl">ऐप इंस्टॉल करें (Web App)</span>
+              </button>
+              <button class="more-item bell-btn" id="notice-bell-btn" type="button" role="menuitem">
+                <span class="more-item-ico">🔔</span>
+                <span class="more-item-lbl">सूचना, अपडेट व पोल</span>
+                <span class="bell-dot hidden" id="notice-bell-dot">1</span>
+              </button>
+              <button class="more-item" id="help-msg-btn" type="button" role="menuitem">
+                <span class="more-item-ico">💬</span>
+                <span class="more-item-lbl">एडमिन को संदेश (24h सहायता)</span>
+              </button>
+
+              <div class="more-divider"></div>
+              <div class="more-controls-row" aria-label="डिस्प्ले व ध्वनि सेटिंग्स">
+                <button class="icon-btn" id="sound-toggle-btn" type="button" title="ध्वनि प्रभाव चालू/बंद" aria-label="ध्वनि बदलें">🔊</button>
+                <button class="icon-btn" id="font-dec-btn" type="button" title="फ़ॉन्ट छोटा करें" aria-label="फ़ॉन्ट छोटा करें">A-</button>
+                <button class="icon-btn" id="font-inc-btn" type="button" title="फ़ॉन्ट बड़ा करें" aria-label="फ़ॉन्ट बड़ा करें">A+</button>
+                <button class="icon-btn" id="theme-toggle-btn" type="button" title="डार्क / लाइट थीम बदलें" aria-label="थीम बदलें">🌙</button>
+              </div>
+
+              <button class="more-item more-logout-btn hidden" id="logout-btn" type="button" role="menuitem">
+                <span class="more-item-ico">🚪</span>
+                <span class="more-item-lbl">लॉगआउट करें</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- Notification Bar (Admin-only write access, live popup trigger for all) -->
+      <div class="notice-bar hidden" id="notice-bar" role="region" aria-label="सूचना बार">
+        <div class="notice-bar-main" id="notice-bar-open-area" role="button" tabindex="0">
+          <span class="notice-badge" id="notice-bar-badge">📢 सूचना</span>
+          <strong class="notice-title" id="notice-bar-title">नया अपडेट उपलब्ध है</strong>
+          <span class="notice-snippet" id="notice-bar-snippet"></span>
+        </div>
+        <div class="notice-bar-actions">
+          <button class="btn btn-primary btn-sm" id="notice-bar-open-btn" type="button">देखें / वोट करें</button>
+          <button class="btn btn-outline btn-sm hidden" id="notice-bar-admin-btn" type="button">✏️ प्रबंधन</button>
+          <button class="icon-btn" id="notice-bar-close-btn" type="button" title="बार छिपाएँ" aria-label="छिपाएँ">✕</button>
+        </div>
+      </div>
+
+      <!-- Subject Switcher Bar -->
+      <div class="subject-bar" id="subject-bar" role="region" aria-label="विषय चुनें">
+        <div class="subject-tabs">
+          <button class="subject-tab active" data-subject="stat" type="button">
+            <span>📊</span>
+            <span>सांख्यिकी (Statistics)</span>
+            <span class="sub-count">234 MCQ · 208 (B)</span>
+          </button>
+          <button class="subject-tab" data-subject="acc" type="button">
+            <span>📒</span>
+            <span>अकाउंट्स (Accountancy)</span>
+            <span class="sub-count">122 MCQ · 121 (B)</span>
+          </button>
+          <button class="subject-tab" data-subject="eco" type="button">
+            <span>📈</span>
+            <span>अर्थशास्त्र (Economics)</span>
+            <span class="sub-count">78 MCQ · 74 (B)</span>
+          </button>
+          <button class="subject-tab" data-subject="ba" type="button">
+            <span>🏢</span>
+            <span>B.A. (वाणिज्य व्यवस्था)</span>
+            <span class="sub-count">122 MCQ · 97 (B)</span>
+          </button>
+        </div>
+        <div class="subject-total-badge" id="subject-total-badge">कुल : 53 सेट · 556 MCQ · 500 एक-वाक्य</div>
+      </div>
+
+      <!-- VIEW 1: HOME / TEST HUB -->
+      <section id="view-home" class="view active">
+        <!-- Resume Interrupted Session Banner -->
+        <div class="resume-banner hidden" id="resume-banner">
+          <div class="resume-info">
+            <span class="resume-pulse"></span>
+            <div>
+              <strong id="resume-title">अधूरा टेस्ट उपलब्ध है</strong>
+              <div class="muted-text" id="resume-meta">प्रश्न 1 / 20</div>
+            </div>
+          </div>
+          <div class="resume-actions">
+            <button class="btn btn-ghost btn-sm" id="discard-resume-btn" type="button">हटाएँ</button>
+            <button class="btn btn-primary btn-sm" id="continue-resume-btn" type="button">टेस्ट जारी रखें →</button>
+          </div>
+        </div>
+
+        <!-- PWA App Install Banner (auto-hidden when running in standalone app mode or dismissed) -->
+        <div class="pwa-banner hidden" id="pwa-install-banner" role="region" aria-label="वेब ऐप इंस्टॉल करें">
+          <div class="pwa-banner-left">
+            <img src="icons/icon-192.png" alt="GSEB Commerce" class="pwa-banner-icon" />
+            <div>
+              <strong>📲 GSEB Commerce को मोबाइल / कंप्यूटर ऐप बनाएँ</strong>
+              <div class="muted-text" style="font-size:0.8rem;">होम स्क्रीन आइकन से सीधे फुल-स्क्रीन और बिना इंटरनेट (Offline) MCQ व सूत्र अभ्यास चलाएँ।</div>
+            </div>
+          </div>
+          <div class="pwa-banner-actions">
+            <button class="btn btn-primary btn-sm" id="pwa-banner-install-btn" type="button">ऐप इंस्टॉल करें</button>
+            <button class="icon-btn" id="pwa-banner-dismiss-btn" type="button" title="अभी नहीं" aria-label="इंस्टॉल बैनर बंद करें">✕</button>
+          </div>
+        </div>
+
+        <!-- Live #1 Weekly Leader Strip -->
+        <div class="leader-strip hidden" id="home-leader-strip" role="button" tabindex="0" title="साप्ताहिक स्कोरबोर्ड देखें"></div>
+
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <div class="hero-eyebrow" id="hero-eyebrow">GSEB कक्षा 12 · पूर्ण हल एवं स्पष्टीकरण सहित</div>
+              <button class="profile-chip" id="edit-profile-btn" type="button" title="छात्र नाम व लक्ष्य बदलें">
+                <span id="profile-chip-label">👤 छात्र प्रोफ़ाइल सेट करें</span>
+              </button>
+            </div>
+            <h1 id="hero-title">सांख्यिकी (भाग 1 एवं 2) — <span class="grad-text">PRO</span> MCQ टेस्ट</h1>
+            <p id="hero-desc">
+              GSEB बोर्ड ब्लूप्रिंट टेस्ट, अध्यायवार अभ्यास, इन-बिल्ट कैलकुलेटर, विकल्प एलिमिनेटर,
+              तुरंत स्पष्टीकरण, सूत्र संग्रह और प्रति-प्रश्न समय विश्लेषण के साथ स्मार्ट तैयारी करें।
+            </p>
+            <div class="hero-stats" id="hero-stats"></div>
+            <div class="hero-pdf-row hidden" id="hero-pdf-row"></div>
+          </div>
+          <div class="hero-quick-box">
+            <div class="quick-title">त्वरित मॉक टेस्ट चुनें</div>
+            <div class="preset-grid" id="preset-grid"></div>
+          </div>
+        </div>
+
+        <!-- Custom Test Builder -->
+        <section class="panel builder-panel">
+          <div class="panel-head">
+            <div>
+              <h2>कस्टम टेस्ट बिल्डर (अपनी पसंद से टेस्ट बनाएँ)</h2>
+              <p>अध्याय, प्रश्नों की संख्या, परीक्षा/अभ्यास मोड और टाइमर स्वयं चुनें</p>
+            </div>
+            <div class="builder-quick-select">
+              <button class="chip-btn" id="sel-all-ch" type="button">सभी अध्याय</button>
+              <button class="chip-btn" id="sel-p1-ch" type="button">केवल भाग 1</button>
+              <button class="chip-btn" id="sel-p2-ch" type="button">केवल भाग 2</button>
+              <button class="chip-btn hidden" id="sel-p3-ch" type="button">केवल बोर्ड पेपर PYQ</button>
+              <button class="chip-btn" id="sel-unmastered-ch" type="button">केवल बाकी प्रश्न</button>
+              <button class="chip-btn" id="sel-none-ch" type="button">सब हटाएँ</button>
+            </div>
+          </div>
+
+          <div class="builder-chapters" id="builder-chapters"></div>
+
+          <div class="builder-controls">
+            <div class="ctrl-group">
+              <label for="cfg-mode">टेस्ट मोड</label>
+              <select id="cfg-mode">
+                <option value="exam">परीक्षा मोड (अंत में परिणाम व हल)</option>
+                <option value="practice">अभ्यास मोड (तुरंत उत्तर व हल)</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="cfg-count">प्रश्नों की संख्या</label>
+              <select id="cfg-count">
+                <option value="all">सभी उपलब्ध प्रश्न</option>
+                <option value="10">10 प्रश्न</option>
+                <option value="15">15 प्रश्न</option>
+                <option value="20" selected>20 प्रश्न</option>
+                <option value="30">30 प्रश्न</option>
+                <option value="50">50 प्रश्न</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="cfg-timer">समय सीमा</label>
+              <select id="cfg-timer">
+                <option value="auto">स्वतः (1 मिनट प्रति प्रश्न)</option>
+                <option value="10">10 मिनट</option>
+                <option value="20">20 मिनट</option>
+                <option value="30">30 मिनट</option>
+                <option value="45">45 मिनट</option>
+                <option value="0">बिना समय सीमा</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="cfg-neg">अंक योजना</label>
+              <select id="cfg-neg">
+                <option value="0">GSEB बोर्ड (+1 सही, 0 गलत)</option>
+                <option value="0.25">कठिन अभ्यास (+1 सही, -0.25 गलत)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="builder-footer">
+            <div class="builder-toggles">
+              <label class="toggle-label">
+                <input type="checkbox" id="cfg-shuffle-q" checked />
+                <span>प्रश्नों का क्रम बदलें</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="cfg-shuffle-opt" />
+                <span>विकल्पों का क्रम बदलें</span>
+              </label>
+              <label class="toggle-label">
+                <input type="checkbox" id="cfg-only-unmastered" />
+                <span>केवल अनसुलझे / गलत प्रश्न शामिल करें</span>
+              </label>
+            </div>
+            <div class="builder-start-wrap">
+              <span class="avail-badge" id="builder-avail-badge">उपलब्ध : 119 प्रश्न</span>
+              <button class="btn btn-primary btn-lg" id="start-custom-btn" type="button">
+                कस्टम टेस्ट शुरू करें →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chapter-wise Grid -->
+        <section class="chapters-section">
+          <div class="sec-title-row">
+            <h2>अध्यायवार टेस्ट (भाग 1 एवं भाग 2)</h2>
+            <span class="hint-text">हर अध्याय में परीक्षा या अभ्यास मोड के साथ महारत स्तर देखें</span>
+          </div>
+          <div id="chapter-groups-container"></div>
+        </section>
+      </section>
+
+      <!-- VIEW 2: ACTIVE QUIZ RUNNER -->
+      <section id="view-quiz" class="view">
+        <div class="quiz-topbar">
+          <div class="quiz-meta-left">
+            <span class="mode-badge" id="quiz-mode-badge">परीक्षा मोड</span>
+            <div>
+              <h2 id="quiz-title">टेस्ट</h2>
+              <div class="quiz-sub" id="quiz-progress-text">प्रश्न 1 / 20</div>
+            </div>
+          </div>
+          <div class="quiz-meta-right">
+            <div class="timer-pill" id="quiz-timer-pill" title="शेष समय">
+              <span>⏱</span>
+              <strong id="quiz-timer-display">20:00</strong>
+            </div>
+            <button class="btn btn-outline btn-sm" id="toggle-calc-btn" type="button" title="कैलकुलेटर व रफ़ पैड खोलें">
+              🧮 कैलकुलेटर
+            </button>
+            <button class="btn btn-ghost btn-sm" id="pause-quiz-btn" type="button" title="टेस्ट रोकें (Pause)">
+              ⏸ रोकें
+            </button>
+            <button class="btn btn-ghost btn-sm mobile-only" id="toggle-palette-btn" type="button">
+              पैलेट ☰
+            </button>
+            <button class="btn btn-danger btn-sm" id="quiz-finish-btn" type="button">
+              सबमिट करें
+            </button>
+          </div>
+        </div>
+
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <!-- Main Question Area -->
+          <div class="quiz-main">
+            <article class="question-card" id="question-card">
+              <div class="q-card-head">
+                <div class="q-badges">
+                  <span class="q-index-badge" id="q-index-badge">प्रश्न 1</span>
+                  <span class="q-chap-badge" id="q-chap-badge">अध्याय 1</span>
+                  <span class="q-time-badge" id="q-time-badge" title="इस प्रश्न पर बिताया गया समय">⏳ 0s</span>
+                </div>
+                <div class="q-actions-top">
+                  <button class="chip-action" id="q-mark-btn" type="button" title="समीक्षा के लिए चिह्नित करें (M)">
+                    ⚑ समीक्षा हेतु चिह्नित
+                  </button>
+                  <button class="chip-action" id="q-bookmark-btn" type="button" title="बुकमार्क करें (B)">
+                    ☆ बुकमार्क
+                  </button>
+                </div>
+              </div>
+
+              <div class="q-stem" id="q-stem"></div>
+              <div class="q-svg" id="q-svg"></div>
+
+              <div class="options-hint">
+                विकल्प चुनने के लिए क्लिक करें · परीक्षा मोड में विकल्प काटने (Eliminate) के लिए <strong>✕</strong> दबाएँ
+              </div>
+              <div class="options-list" id="options-list" role="radiogroup" aria-label="विकल्प"></div>
+
+              <!-- Instant explanation box (Practice mode) -->
+              <div class="instant-sol hidden" id="instant-sol">
+                <div class="instant-sol-head" id="instant-sol-status"></div>
+                <div class="instant-sol-ans" id="instant-sol-ans"></div>
+                <div class="instant-sol-exp" id="instant-sol-exp"></div>
+                <div style="margin-top:8px;">
+                  <button class="btn btn-outline btn-sm" id="instant-sol-discuss-btn" type="button">💬 अन्य छात्रों से इस प्रश्न पर चर्चा करें</button>
+                </div>
+              </div>
+
+              <div class="q-card-footer">
+                <div class="q-nav-left">
+                  <button class="btn btn-outline" id="prev-q-btn" type="button">← पिछला</button>
+                  <button class="btn btn-ghost" id="clear-resp-btn" type="button">उत्तर हटाएँ</button>
+                </div>
+                <div class="q-nav-right">
+                  <span class="kb-hint">1-4 / A-D · ←/→ · M · B</span>
+                  <button class="btn btn-primary" id="next-q-btn" type="button">अगला →</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Question Palette Sidebar -->
+          <aside class="quiz-sidebar" id="quiz-sidebar">
+            <div class="palette-card">
+              <div class="palette-head">
+                <h3>प्रश्न पैलेट</h3>
+                <button class="icon-btn mobile-only" id="close-palette-btn" type="button" aria-label="बंद करें">✕</button>
+              </div>
+              <div class="palette-legend" id="palette-legend"></div>
+              <div class="palette-grid" id="palette-grid"></div>
+              <div class="palette-footer">
+                <button class="btn btn-primary btn-block" id="sidebar-submit-btn" type="button">
+                  परिणाम देखें / सबमिट करें
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULTS & REVIEW -->
+      <section id="view-results" class="view">
+        <div class="result-hero" id="result-hero"></div>
+
+        <div class="result-grid">
+          <div class="panel">
+            <h3>अध्यायवार प्रदर्शन विश्लेषण</h3>
+            <div id="result-chapter-breakdown" class="breakdown-list"></div>
+          </div>
+          <div class="panel result-actions-panel">
+            <h3>अगले कदम</h3>
+            <p class="muted-text">कमज़ोर अध्यायों और गलत प्रश्नों का तुरंत पुनः अभ्यास करें।</p>
+            <div class="result-btn-stack">
+              <button class="btn btn-primary btn-block" id="retry-wrong-btn" type="button">
+                गलत / छोड़े प्रश्नों का री-टेस्ट लें
+              </button>
+              <button class="btn btn-outline btn-block" id="retake-same-btn" type="button">
+                यही टेस्ट फिर से दें
+              </button>
+              <button class="btn btn-ghost btn-block" id="result-print-btn" type="button">
+                रिपोर्ट प्रिंट / PDF सेव करें
+              </button>
+              <button class="btn btn-ghost btn-block" id="result-home-btn" type="button">
+                टेस्ट केंद्र पर लौटें
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel review-panel">
+          <div class="review-head">
+            <div>
+              <h3>विस्तृत प्रश्न-उत्तर समीक्षा</h3>
+              <p class="muted-text">आपका चुना हुआ उत्तर, सही उत्तर, प्रति-प्रश्न समय एवं पूरा स्पष्टीकरण</p>
+            </div>
+            <div class="filter-pills" id="review-filters">
+              <button class="pill active" data-filter="all" type="button">सभी</button>
+              <button class="pill" data-filter="wrong" type="button">गलत</button>
+              <button class="pill" data-filter="correct" type="button">सही</button>
+              <button class="pill" data-filter="skipped" type="button">छोड़े गए</button>
+              <button class="pill" data-filter="bookmarked" type="button">बुकमार्क</button>
+            </div>
+          </div>
+          <div id="review-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SECTION B (1-SENTENCE FLASHCARDS / REVISION) -->
+      <section id="view-secb" class="view">
+        <div class="panel secb-toolbar">
+          <div class="secb-header">
+            <div>
+              <h2 id="secb-heading-title">विभाग B : एक-वाक्य उत्तर अभ्यास</h2>
+              <p class="muted-text">फ्लैशकार्ड या सूची मोड में 1-वाक्य उत्तरों व परिभाषाओं का सक्रिय अभ्यास करें</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <div class="secb-progress-chip" id="secb-mastery-chip">तैयार : 0 / 133</div>
+              <button class="btn btn-primary btn-sm" id="secb-mode-toggle" type="button">
+                🎴 फ़्लैशकार्ड मोड
+              </button>
+            </div>
+          </div>
+
+          <div class="secb-filters">
+            <select id="secb-part-filter" aria-label="भाग चुनें">
+              <option value="all">सभी भाग (1 एवं 2)</option>
+              <option value="1">भाग 1 (52 प्रश्न)</option>
+              <option value="2">भाग 2 (81 प्रश्न)</option>
+            </select>
+            <select id="secb-chap-filter" aria-label="अध्याय चुनें">
+              <option value="all">सभी अध्याय</option>
+            </select>
+            <select id="secb-status-filter" aria-label="स्थिति चुनें">
+              <option value="all">सभी प्रश्न</option>
+              <option value="unmastered">अभ्यास बाकी</option>
+              <option value="mastered">तैयार (Mastered)</option>
+            </select>
+            <input type="search" id="secb-search" placeholder="प्रश्न या सूत्र खोजें..." aria-label="खोजें" />
+          </div>
+
+          <div class="secb-bulk-actions" id="secb-bulk-actions">
+            <button class="btn btn-outline btn-sm" id="secb-reveal-all" type="button">सभी उत्तर दिखाएँ</button>
+            <button class="btn btn-ghost btn-sm" id="secb-hide-all" type="button">सभी उत्तर छिपाएँ</button>
+          </div>
+        </div>
+
+        <div id="secb-flashcard-stage" class="hidden"></div>
+        <div id="secb-list" class="secb-list"></div>
+      </section>
+
+      <!-- VIEW 5: FORMULA CHEAT SHEET -->
+      <section id="view-formulas" class="view">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="formula-heading-title">अध्यायवार मुख्य सूत्र संग्रह (Formula Cheat Sheet)</h2>
+              <p class="muted-text" id="formula-heading-sub">परीक्षा से पहले त्वरित दोहराव के लिए आवश्यक सूत्र एवं नियम</p>
+            </div>
+            <div class="filter-pills" id="formula-part-tabs">
+              <button class="pill active" data-fpart="all" type="button">सभी सूत्र</button>
+              <button class="pill" data-fpart="1" type="button">भाग 1</button>
+              <button class="pill" data-fpart="2" type="button">भाग 2</button>
+            </div>
+          </div>
+          <div id="formula-grid" class="formula-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: BOOKMARKS & WRONG QUESTIONS BANK -->
+      <section id="view-bank" class="view">
+        <div class="panel">
+          <div class="bank-head">
+            <div>
+              <h2>सुधार बैंक : बुकमार्क एवं गलत प्रश्न</h2>
+              <p class="muted-text">कठिन या गलत हुए प्रश्नों को दोहराएँ और एक साथ उनका अभ्यास टेस्ट शुरू करें</p>
+            </div>
+            <button class="btn btn-primary" id="bank-start-quiz-btn" type="button">
+              इन प्रश्नों का MCQ टेस्ट शुरू करें →
+            </button>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn active" data-bank-tab="wrong" type="button">
+              गलत हुए प्रश्न (<span id="bank-wrong-count">0</span>)
+            </button>
+            <button class="tab-btn" data-bank-tab="bookmarks" type="button">
+              बुकमार्क प्रश्न (<span id="bank-bm-count">0</span>)
+            </button>
+          </div>
+
+          <div id="bank-list" class="review-list"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 7: ANALYTICS & HISTORY -->
+      <section id="view-analytics" class="view">
+        <div class="analytics-summary" id="analytics-summary"></div>
+        <div class="analytics-subjects-wrap" id="analytics-subjects-grid"></div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>स्कोर प्रगति ग्राफ़ (Score Trend)</h2>
+              <p class="muted-text">आपके पिछले टेस्ट में स्कोर प्रतिशत का रुझान</p>
+            </div>
+          </div>
+          <div id="analytics-trend-chart" class="trend-chart-wrap"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 id="analytics-chap-title">अध्यायवार दक्षता (Mastery Matrix)</h2>
+              <p class="muted-text">हर अध्याय में आपकी सटीकता और प्रयास किए गए प्रश्न</p>
+            </div>
+          </div>
+          <div id="analytics-chapters" class="analytics-chapters"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>पिछले टेस्ट इतिहास व डेटा बैकअप</h2>
+              <p class="muted-text">आपके डिवाइस पर सुरक्षित हालिया परीक्षा परिणाम</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" id="export-data-btn" type="button">
+                ⬇ बैकअप डाउनलोड (JSON)
+              </button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                ⬆ बैकअप लोड करें
+                <input type="file" id="import-data-input" accept=".json" hidden />
+              </label>
+              <button class="btn btn-danger btn-sm" id="reset-all-data-btn" type="button">
+                सारा डेटा रीसेट करें
+              </button>
+            </div>
+          </div>
+          <div id="analytics-history"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 7B: STUDENT-TO-STUDENT DISCUSSION CHAT -->
+      <section id="view-chat" class="view">
+        <div class="panel chat-shell-panel">
+          <div class="panel-head chat-shell-head">
+            <div>
+              <h2>💬 छात्र चर्चा कक्ष (Student Discussion Chat)</h2>
+              <p class="muted-text">अन्य कक्षा 12 छात्रों से सीधे बात करें, कठिन सवाल पूछें और आपस में समस्या हल करें</p>
+            </div>
+            <div class="chat-head-actions">
+              <span class="chat-live-pill" id="chat-live-status">🟢 लाइव चर्चा</span>
+              <button class="btn btn-outline btn-sm" id="chat-refresh-btn" type="button">🔄 रिफ़्रेश</button>
+            </div>
+          </div>
+
+          <div class="chat-toolbar">
+            <div class="filter-pills" id="chat-channel-pills">
+              <button class="pill active" data-chat-channel="all" type="button">🌐 सभी (<span id="chat-cnt-all">0</span>)</button>
+              <button class="pill" data-chat-channel="general" type="button">💬 सामान्य</button>
+              <button class="pill" data-chat-channel="stat" type="button">📊 सांख्यिकी</button>
+              <button class="pill" data-chat-channel="acc" type="button">📒 अकाउंट्स</button>
+              <button class="pill" data-chat-channel="eco" type="button">📈 अर्थशास्त्र</button>
+              <button class="pill" data-chat-channel="ba" type="button">🏢 B.A.</button>
+            </div>
+            <input type="search" id="chat-search-input" class="chat-search-inp" placeholder="समस्या, प्रश्न या छात्र का नाम खोजें..." />
+          </div>
+
+          <div id="student-chat-list" class="student-chat-list"></div>
+
+          <form id="student-chat-form" class="chat-composer">
+            <div id="chat-reply-banner" class="chat-reply-banner hidden">
+              <span id="chat-reply-text">जवाब दे रहे हैं...</span>
+              <button class="icon-btn" id="chat-cancel-reply-btn" type="button" aria-label="जवाब रद्द करें">✕</button>
+            </div>
+            <div id="chat-qref-banner" class="chat-qref-banner hidden">
+              <span id="chat-qref-text"></span>
+              <button class="icon-btn" id="chat-cancel-qref-btn" type="button" aria-label="प्रश्न संदर्भ हटाएँ">✕</button>
+            </div>
+            <div class="chat-quick-chips">
+              <span class="muted-text" style="font-size:0.78rem;">त्वरित विषय:</span>
+              <button class="chip-btn chat-tpl-btn" data-tpl="❓ मुझे इस सवाल में मदद चाहिए: " type="button">❓ सवाल पूछें</button>
+              <button class="chip-btn chat-tpl-btn" data-tpl="💡 मेरी ट्रिक / हल: " type="button">💡 ट्रिक साझा करें</button>
+              <button class="chip-btn chat-tpl-btn" data-tpl="📘 बोर्ड परीक्षा तैयारी चर्चा: " type="button">📘 परीक्षा चर्चा</button>
+            </div>
+            <div class="chat-input-row">
+              <select id="chat-send-channel" aria-label="चर्चा कक्ष चुनें">
+                <option value="general">💬 सामान्य</option>
+                <option value="stat">📊 सांख्यिकी</option>
+                <option value="acc">📒 अकाउंट्स</option>
+                <option value="eco">📈 अर्थशास्त्र</option>
+                <option value="ba">🏢 B.A.</option>
+              </select>
+              <input type="text" id="chat-msg-input" placeholder="अपनी समस्या, सवाल या उत्तर यहाँ लिखें..." maxlength="1000" required />
+              <button class="btn btn-primary" id="chat-send-btn" type="submit">भेजें 📤</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 7C: WEEKLY XP SCOREBOARD / LEADERBOARD -->
+      <section id="view-scoreboard" class="view">
+        <div class="panel scoreboard-hero-panel">
+          <div class="panel-head scoreboard-head">
+            <div>
+              <h2>🏆 साप्ताहिक XP स्कोरबोर्ड (Weekly Leaderboard)</h2>
+              <p class="muted-text">
+                सभी छात्रों की रैंकिंग साप्ताहिक XP पर आधारित है · प्रथम स्थान (#1) के नाम के आगे <strong>⭐ स्टार</strong> लगता है
+              </p>
+            </div>
+            <div class="scoreboard-reset-box">
+              <div class="reset-timer-pill" id="scoreboard-reset-countdown">⏳ रीसेट: गणना हो रही है...</div>
+              <small class="muted-text">हर रविवार रात 12:00 बजे (IST) साप्ताहिक XP व ⭐ रीसेट</small>
+            </div>
+          </div>
+
+          <div id="scoreboard-admin-controls" class="scoreboard-admin-bar hidden"></div>
+          <div id="scoreboard-spotlight" class="scoreboard-spotlight"></div>
+          <div id="scoreboard-my-rank" class="scoreboard-my-rank"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>📊 सभी छात्रों की लाइव रैंकिंग (<span id="scoreboard-total-count">0</span>)</h3>
+              <p class="muted-text" id="scoreboard-week-label">वर्तमान सप्ताह</p>
+            </div>
+            <div class="scoreboard-filter-actions">
+              <input type="search" id="scoreboard-search" class="chat-search-inp scoreboard-search-inp" placeholder="छात्र का नाम खोजें..." />
+              <button class="btn btn-outline btn-sm" id="scoreboard-refresh-btn" type="button">🔄 रिफ़्रेश</button>
+            </div>
+          </div>
+          <div id="scoreboard-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 8: ADMIN STUDIO (STUDENTS + BROADCAST/POLLS + 24H MESSAGES) -->
+      <section id="view-admin" class="view">
+        <div id="admin-verify-alert" class="auth-alert warn hidden"></div>
+
+        <div class="analytics-summary" id="admin-summary"></div>
+
+        <div class="panel">
+          <div class="tab-bar admin-subtabs">
+            <button class="tab-btn active" data-admin-tab="broadcast" type="button">
+              📢 सूचना / अपडेट / पोल (<span id="admin-ann-count">0</span>)
+            </button>
+            <button class="tab-btn" data-admin-tab="inbox" type="button">
+              💬 छात्र संदेश · 24h Inbox (<span id="admin-inbox-count">0</span>)
+            </button>
+            <button class="tab-btn" data-admin-tab="students" type="button">
+              👨‍🏫 छात्र डेटा (<span id="admin-stu-count">0</span>)
+            </button>
+          </div>
+
+          <!-- Admin Tab 1: Broadcast / Poll Composer -->
+          <div id="admin-pane-broadcast" class="admin-pane">
+            <div class="panel-head" style="margin-bottom:12px;">
+              <div>
+                <h2 style="margin:0;">📢 सूचना, अपडेट व लाइव पोल बनाएँ</h2>
+                <p class="muted-text">केवल आपके पास इसका एक्सेस है — पोस्ट करते ही सभी छात्रों को नोटिफिकेशन बार व पॉपअप दिखेगा</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="admin-new-ann-btn" type="button">+ नया पोस्ट फॉर्म</button>
+            </div>
+
+            <form id="admin-ann-form" class="ann-form-box">
+              <input type="hidden" id="ann-edit-id" value="" />
+              <div class="ann-form-grid">
+                <div class="ctrl-group">
+                  <label for="ann-type">प्रकार चुनें</label>
+                  <select id="ann-type">
+                    <option value="announcement">📢 घोषणा (Announcement)</option>
+                    <option value="update">✨ नया अपडेट (Update)</option>
+                    <option value="poll">📊 छात्र पोल (Live Poll)</option>
+                  </select>
+                </div>
+                <div class="ctrl-group">
+                  <label for="ann-badge">छोटा टैग (ऐच्छिक)</label>
+                  <input type="text" id="ann-badge" placeholder="जैसे: ज़रूरी सूचना / नया पेपर" maxlength="40" />
+                </div>
+              </div>
+
+              <div class="ctrl-group" style="margin-top:10px;">
+                <label for="ann-title">शीर्षक / पोल का प्रश्न *</label>
+                <input type="text" id="ann-title" placeholder="जैसे: कल सुबह 8 बजे नया अकाउंट्स मॉक टेस्ट उपलब्ध होगा!" maxlength="160" required />
+              </div>
+
+              <div class="ctrl-group" style="margin-top:10px;">
+                <label for="ann-body">विस्तृत संदेश (विवरण)</label>
+                <textarea id="ann-body" rows="3" placeholder="छात्रों के लिए मुख्य संदेश या अपडेट लिखें..." maxlength="1500"></textarea>
+              </div>
+
+              <div id="ann-poll-opts-wrap" class="ann-poll-opts hidden">
+                <label style="display:block;font-weight:700;margin-bottom:6px;">📊 पोल के विकल्प (कम से कम 2, अधिकतम 4)</label>
+                <div class="ann-form-grid">
+                  <input type="text" id="ann-opt-0" placeholder="विकल्प 1 (जैसे: सांख्यिकी)" maxlength="200" />
+                  <input type="text" id="ann-opt-1" placeholder="विकल्प 2 (जैसे: अकाउंट्स)" maxlength="200" />
+                  <input type="text" id="ann-opt-2" placeholder="विकल्प 3 (ऐच्छिक)" maxlength="200" />
+                  <input type="text" id="ann-opt-3" placeholder="विकल्प 4 (ऐच्छिक)" maxlength="200" />
+                </div>
+              </div>
+
+              <div class="ann-form-footer">
+                <label class="inline-check">
+                  <input type="checkbox" id="ann-active-cb" checked />
+                  <span>सभी छात्रों को तुरंत पॉपअप व सूचना बार में दिखाएँ</span>
+                </label>
+                <button type="submit" class="btn btn-primary" id="ann-publish-btn">📢 प्रसारित करें (Publish)</button>
+              </div>
+            </form>
+
+            <h3 style="margin:18px 0 10px;">प्रसारित सूचनाएँ एवं लाइव पोल परिणाम</h3>
+            <div id="admin-ann-list" class="admin-ann-list"></div>
+          </div>
+
+          <!-- Admin Tab 2: 24h Auto-Delete Student Inbox -->
+          <div id="admin-pane-inbox" class="admin-pane hidden">
+            <div class="panel-head">
+              <div>
+                <h2 style="margin:0;">💬 छात्रों के संदेश एवं समस्याएँ (24h Auto-Delete)</h2>
+                <p class="muted-text">सारे संदेश भेजने के 24 घंटे बाद स्वतः हट (Delete) जाते हैं · TTL सुरक्षा सक्रिय</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="admin-inbox-refresh-btn" type="button">🔄 रिफ़्रेश व साफ़ करें</button>
+            </div>
+            <div id="admin-inbox-list" class="support-msg-list"></div>
+          </div>
+
+          <!-- Admin Tab 3: Registered Students Table -->
+          <div id="admin-pane-students" class="admin-pane hidden">
+            <div class="panel-head">
+              <div>
+                <h2 style="margin:0;">👨‍🏫 पंजीकृत छात्रों का डेटा (केन्द्रीय रिकॉर्ड)</h2>
+                <p class="muted-text">लॉगिन करने वाले सभी छात्रों का नाम, ईमेल, टेस्ट स्कोर व प्रगति एक जगह</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" id="admin-refresh-btn" type="button">🔄 रिफ़्रेश करें</button>
+                <button class="btn btn-primary btn-sm" id="admin-csv-btn" type="button">📥 CSV डाउनलोड</button>
+              </div>
+            </div>
+
+            <div id="admin-star-banner" class="scoreboard-admin-bar hidden" style="margin-bottom:14px;"></div>
+
+            <div class="admin-filters">
+              <input type="search" id="admin-search" placeholder="छात्र का नाम या ईमेल खोजें..." />
+              <select id="admin-status-filter">
+                <option value="all">सभी स्थिति (ऑनलाइन / ऑफ़लाइन)</option>
+                <option value="online">🟢 केवल सक्रिय (Online)</option>
+                <option value="offline">🔴 केवल निष्क्रिय (Offline)</option>
+              </select>
+              <select id="admin-provider-filter">
+                <option value="all">सभी लॉगिन प्रकार</option>
+                <option value="google.com">केवल Google</option>
+                <option value="password">केवल Email/Password</option>
+              </select>
+            </div>
+
+            <div id="admin-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 9: INSTAGRAM-STYLE STUDENT PROFILE SECTION -->
+      <section id="view-profile" class="view" aria-label="मेरी प्रोफ़ाइल">
+        <div id="profile-page-root"></div>
+      </section>
+    </main>
+    <footer class="app-footer" id="app-footer">
+      <div class="app-footer-inner">
+        <span>📘 GSEB Commerce · कक्षा 12 हिंदी माध्यम — सांख्यिकी · अकाउंट्स · अर्थशास्त्र · B.A.</span>
+        <span class="app-footer-stats" id="footer-stats-text">53 अध्याय/सेट · 556 MCQ · 500 एक-वाक्य · ऑफ़लाइन व मोबाइल तैयार</span>
+      </div>
+    </footer>
+
+    <!-- Instagram-Style Bottom App Bar -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="मुख्य ऐप नेविगेशन">
+      <button class="bnav-btn nav-btn active" data-view="home" type="button">
+        <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>टेस्ट</span>
+      </button>
+      <button class="bnav-btn nav-btn" data-view="secb" type="button">
+        <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+        <span>1-वाक्य</span>
+      </button>
+      <button class="bnav-btn nav-btn" id="nav-chat-btn" data-view="chat" type="button">
+        <span class="bnav-icon-wrap">
+          <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="bnav-badge hidden" id="nav-chat-unread">0</span>
+        </span>
+        <span>चर्चा</span>
+      </button>
+      <button class="bnav-btn nav-btn" id="nav-scoreboard-btn" data-view="scoreboard" type="button">
+        <span class="bnav-icon-wrap">
+          <svg class="bnav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M5 4H3v3a3 3 0 0 0 3 3"/><path d="M19 4h2v3a3 3 0 0 1-3 3"/></svg>
+          <span class="bnav-badge hidden" id="nav-topper-badge" title="साप्ताहिक #1 लीडर">⭐</span>
+        </span>
+        <span>स्कोर</span>
+      </button>
+      <button class="bnav-btn nav-btn" id="nav-profile-btn" data-view="profile" type="button">
+        <span class="bnav-avatar" id="bnav-profile-avatar">U</span>
+        <span>प्रोफ़ाइल</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Calculator & Scratchpad Drawer -->
+  <aside class="calc-drawer hidden" id="calc-drawer" aria-label="कैलकुलेटर एवं रफ़ पैड">
+    <div class="calc-head">
+      <strong>🧮 कैलकुलेटर व रफ़ पैड</strong>
+      <button class="icon-btn" id="close-calc-btn" type="button" aria-label="बंद करें">✕</button>
+    </div>
+    <div class="calc-tabs">
+      <button class="calc-tab active" data-ctab="calc" type="button">कैलकुलेटर</button>
+      <button class="calc-tab" data-ctab="notes" type="button">रफ़ नोट्स</button>
+    </div>
+    <div id="calc-panel" class="calc-panel">
+      <input type="text" id="calc-display" class="calc-display" value="0" readonly aria-label="कैलकुलेटर स्क्रीन" />
+      <div class="calc-keys" id="calc-keys">
+        <button data-k="C" class="ck-fn" type="button">C</button>
+        <button data-k="BACK" class="ck-fn" type="button">⌫</button>
+        <button data-k="SQRT" class="ck-fn" type="button">√</button>
+        <button data-k="/" class="ck-op" type="button">÷</button>
+        <button data-k="7" type="button">7</button>
+        <button data-k="8" type="button">8</button>
+        <button data-k="9" type="button">9</button>
+        <button data-k="*" class="ck-op" type="button">×</button>
+        <button data-k="4" type="button">4</button>
+        <button data-k="5" type="button">5</button>
+        <button data-k="6" type="button">6</button>
+        <button data-k="-" class="ck-op" type="button">−</button>
+        <button data-k="1" type="button">1</button>
+        <button data-k="2" type="button">2</button>
+        <button data-k="3" type="button">3</button>
+        <button data-k="+" class="ck-op" type="button">+</button>
+        <button data-k="SQ" class="ck-fn" type="button">x²</button>
+        <button data-k="0" type="button">0</button>
+        <button data-k="." type="button">.</button>
+        <button data-k="=" class="ck-eq" type="button">=</button>
+      </div>
+    </div>
+    <div id="notes-panel" class="notes-panel hidden">
+      <textarea id="scratchpad-text" placeholder="यहाँ गणना, सूत्र या रफ़ कार्य लिखें..."></textarea>
+      <button class="btn btn-ghost btn-sm btn-block" id="clear-scratchpad-btn" type="button" style="margin-top:6px;">
+        रफ़ पैड साफ़ करें
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pause Overlay -->
+  <div class="modal-backdrop hidden" id="pause-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box" style="text-align:center;">
+      <h3>⏸ टेस्ट रुका हुआ है</h3>
+      <p class="muted-text">आपका टाइमर और प्रगति सुरक्षित है। तैयार होने पर नीचे क्लिक करें।</p>
+      <button class="btn btn-primary btn-lg" id="resume-pause-btn" type="button">
+        टेस्ट फिर से शुरू करें ▶
+      </button>
+    </div>
+  </div>
+
+  <!-- Profile Modal (Upgraded Dashboard + Settings) -->
+  <div class="modal-backdrop hidden" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-box modal-box-wide profile-modal-box">
+      <div class="popup-head-row" style="margin-bottom:10px;">
+        <h3 id="profile-modal-title" style="margin:0;">👤 छात्र प्रोफ़ाइल व अध्ययन रिकॉर्ड</h3>
+        <button class="icon-btn" id="profile-close-x-btn" type="button" aria-label="बंद करें">✕</button>
+      </div>
+      <div id="profile-summary-card" class="profile-summary-card"></div>
+
+      <h4 class="profile-form-title">प्रोफ़ाइल विवरण अपडेट करें</h4>
+      <div class="ann-form-grid" style="margin-bottom:10px;">
+        <div class="ctrl-group">
+          <label for="inp-student-name">आपका नाम</label>
+          <input type="text" id="inp-student-name" placeholder="" autocomplete="off" maxlength="80" />
+        </div>
+        <div class="ctrl-group">
+          <label for="inp-target-pct">बोर्ड परीक्षा लक्ष्य (%)</label>
+          <input type="number" id="inp-target-pct" min="40" max="100" value="90" />
+        </div>
+      </div>
+      <div class="ann-form-grid" style="margin-bottom:14px;">
+        <div class="ctrl-group">
+          <label for="inp-fav-subject">मुख्य / पसंदीदा विषय</label>
+          <select id="inp-fav-subject">
+            <option value="stat">📊 सांख्यिकी (Statistics)</option>
+            <option value="acc">📒 अकाउंट्स (Accountancy)</option>
+            <option value="eco">📈 अर्थशास्त्र (Economics)</option>
+            <option value="ba">🏢 B.A. (वाणिज्य व्यवस्था)</option>
+          </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="inp-student-bio">लक्ष्य या परिचय (वैकल्पिक)</label>
+          <input type="text" id="inp-student-bio" placeholder="जैसे: GSEB बोर्ड 2026 में 95%+ लक्ष्य" maxlength="120" />
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="profile-cancel-btn" type="button">रद्द करें</button>
+        <button class="btn btn-primary" id="profile-save-btn" type="button">सेव करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit / Confirm Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">टेस्ट सबमिट करें?</h3>
+      <div id="modal-body" class="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel-btn" type="button">वापस टेस्ट पर जाएँ</button>
+        <button class="btn btn-primary" id="modal-confirm-btn" type="button">हाँ, सबमिट करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Student Detail Modal -->
+  <div class="modal-backdrop hidden" id="admin-detail-modal" role="dialog" aria-modal="true" aria-labelledby="admin-detail-title">
+    <div class="modal-box modal-box-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;">
+        <h3 id="admin-detail-title" style="margin:0;">छात्र विवरण</h3>
+        <button class="icon-btn" id="admin-detail-close-btn" type="button" aria-label="बंद करें">✕</button>
+      </div>
+      <div id="admin-detail-body" class="admin-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Broadcast Announcement / Poll Popup Modal (All Students) -->
+  <div class="modal-backdrop hidden" id="broadcast-popup-modal" role="dialog" aria-modal="true" aria-labelledby="popup-ann-title">
+    <div class="modal-box modal-box-wide">
+      <div class="popup-head-row">
+        <span class="notice-badge" id="popup-ann-badge">📢 सूचना</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <small class="muted-text" id="popup-ann-time"></small>
+          <button class="icon-btn" id="popup-ann-close-btn" type="button" aria-label="बंद करें">✕</button>
+        </div>
+      </div>
+
+      <div id="popup-ann-switcher" class="filter-pills hidden" style="margin:8px 0 12px;"></div>
+
+      <h3 id="popup-ann-title" style="margin:4px 0 8px;">सूचना शीर्षक</h3>
+      <div id="popup-ann-body" class="popup-ann-body"></div>
+      <div id="popup-poll-area" class="popup-poll-area hidden"></div>
+
+      <div class="modal-actions popup-actions-row">
+        <button class="btn btn-outline btn-sm" id="popup-help-btn" type="button">💬 कोई समस्या है? एडमिन को मैसेज करें</button>
+        <button class="btn btn-primary" id="popup-ok-btn" type="button">ठीक है, समझ गया</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Help / Problem Messaging Modal (24h Auto-Delete) -->
+  <div class="modal-backdrop hidden" id="help-msg-modal" role="dialog" aria-modal="true" aria-labelledby="help-msg-title">
+    <div class="modal-box modal-box-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+        <h3 id="help-msg-title" style="margin:0;">💬 एडमिन को संदेश भेजें (समस्या / सहायता)</h3>
+        <button class="icon-btn" id="help-msg-close-btn" type="button" aria-label="बंद करें">✕</button>
+      </div>
+      <div class="auth-alert warn" style="margin-bottom:12px;">
+        ⏳ आपकी सुरक्षा व डेटा स्वच्छता के लिए भेजे गए सभी संदेश <strong>24 घंटे बाद स्वतः हट (Auto-Delete)</strong> जाते हैं।
+      </div>
+
+      <form id="help-msg-form" class="ann-form-box">
+        <div class="ctrl-group" style="margin-bottom:10px;">
+          <label for="help-msg-cat">समस्या का प्रकार</label>
+          <select id="help-msg-cat">
+            <option value="तकनीकी समस्या">तकनीकी समस्या</option>
+            <option value="प्रश्न/उत्तर त्रुटि">प्रश्न/उत्तर में त्रुटि</option>
+            <option value="लॉगिन/डेटा समस्या">लॉगिन / डेटा सिंक समस्या</option>
+            <option value="सुझाव">सुझाव / नया विषय</option>
+          </select>
+        </div>
+        <div class="ctrl-group" style="margin-bottom:10px;">
+          <label for="help-msg-text">अपनी समस्या लिखें *</label>
+          <textarea id="help-msg-text" rows="3" placeholder="यहाँ विस्तार से लिखें (अधिकतम 1000 अक्षर)..." maxlength="1000" required></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary" id="help-msg-submit-btn">📤 संदेश भेजें</button>
+        </div>
+      </form>
+
+      <h4 style="margin:16px 0 8px;">⏳ मेरे सक्रिय संदेश (24 घंटे के भीतर)</h4>
+      <div id="my-support-list" class="support-msg-list"></div>
+    </div>
+  </div>
+
+  <!-- PWA Install Guide Modal (iOS / Manual Browser Fallback) -->
+  <div class="modal-backdrop hidden" id="pwa-install-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="modal-box modal-box-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;">
+        <h3 id="pwa-modal-title" style="margin:0;">📲 वेब ऐप के रूप में इंस्टॉल करें</h3>
+        <button class="icon-btn" id="pwa-modal-close-btn" type="button" aria-label="बंद करें">✕</button>
+      </div>
+      <p class="muted-text" style="margin-bottom:12px;">
+        इस वेबसाइट को अपने फ़ोन या कंप्यूटर की होम स्क्रीन / डेस्कटॉप पर <strong>ऐप</strong> की तरह सेव करें (फ़ुल-स्क्रीन मोड व ऑफ़लाइन सपोर्ट):
+      </p>
+      <div class="pwa-guide-grid">
+        <div class="pwa-guide-card" data-platform="android">
+          <strong>🤖 Android (Chrome ब्राउज़र)</strong>
+          <ol>
+            <li>ऊपर दाएँ कोने में <strong>⋮ (तीन बिंदु)</strong> मेन्यू दबाएँ।</li>
+            <li><strong>Add to Home screen</strong> या <strong>Install app</strong> चुनें।</li>
+            <li><strong>Install</strong> दबाएँ — आइकन स्क्रीन पर आ जाएगा।</li>
+          </ol>
+        </div>
+        <div class="pwa-guide-card" data-platform="ios">
+          <strong>🍎 iPhone / iPad (Safari)</strong>
+          <ol>
+            <li>नीचे ब्राउज़र बार में <strong>Share (⬆️)</strong> आइकन दबाएँ।</li>
+            <li>नीचे स्क्रॉल करके <strong>Add to Home Screen</strong> चुनें।</li>
+            <li>ऊपर दाएँ <strong>Add</strong> दबाएँ।</li>
+          </ol>
+        </div>
+        <div class="pwa-guide-card" data-platform="desktop">
+          <strong>💻 कंप्यूटर (Chrome / Edge)</strong>
+          <ol>
+            <li>एड्रेस बार के दाएँ किनारे <strong>Install (⊕ / 🖥)</strong> बटन पर क्लिक करें।</li>
+            <li>या <strong>⋮ मेन्यू → Cast, save, and share → Install page as app</strong> चुनें।</li>
+          </ol>
+        </div>
+      </div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button class="btn btn-primary" id="pwa-modal-ok-btn" type="button">ठीक है</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSEB Commerce Creator Footer -->
+  <footer class="site-footer">
+    <p>Made with <span aria-label="love">♥</span> by <strong>Viral Pandey</strong></p>
+    <small>© 2026 GSEB Commerce. All rights reserved.</small>
+  </footer>
+
+  <button class="scroll-top-btn hidden" id="scroll-top-btn" type="button" title="ऊपर जाएँ" aria-label="ऊपर जाएँ">↑</button>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas hidden"></canvas>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/questions.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="cloud-auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
