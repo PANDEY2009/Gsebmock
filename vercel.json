@@ -1,8 +1,16 @@
 
 {
-  "version": "1.0.1",
-  "updateMessage": "New Update Available",
-  "forceRefresh": false
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
 }
-
 
