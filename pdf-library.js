@@ -2,49 +2,52 @@
 (function () {
   "use strict";
 
-  const API = "https://api.github.com/repos/PANDEY2009/Gsebmock/releases/latest";
+  const API =
+    "https://api.github.com/repos/PANDEY2009/Gsebmock/git/trees/main?recursive=1";
+
+  const RAW =
+    "https://raw.githubusercontent.com/PANDEY2009/Gsebmock/main/";
+
   const PER_PAGE = 5;
 
   const subjects = [
-    { id: "account", name: "Account", icon: "📘", keys: ["account", "accounts"] },
-    { id: "statistics", name: "Statistics", icon: "📗", keys: ["statistics", "stat"] },
-    { id: "ba", name: "B.A.", icon: "📙", keys: ["business", "administration"] },
-    { id: "sp", name: "S.P.", icon: "📕", keys: ["s.p.", "sp", "secretarial"] },
-    { id: "english", name: "English", icon: "📒", keys: ["english"] },
-    { id: "hindi", name: "Hindi", icon: "📓", keys: ["hindi"] },
-    { id: "economics", name: "Economics", icon: "📔", keys: ["economics"] }
+    ["account", "📘 Account"],
+    ["statistics", "📗 Statistics"],
+    ["ba", "📙 B.A."],
+    ["sp", "📕 S.P."],
+    ["english", "📒 English"],
+    ["hindi", "📓 Hindi"],
+    ["economics", "📔 Economics"],
+    ["paper-set", "📚 Paper Set"]
   ];
 
   let allPDFs = [];
-  let activeCategory = "";
-  let visibleCount = PER_PAGE;
+  let active = "account";
+  let count = PER_PAGE;
   let section;
   let loading = false;
 
-  function getSubject(name) {
-    const n = name.toLowerCase().replace(/_/g, " ");
+  function yearOf(name) {
+    return (name.match(/20\d{2}/) || ["Other"])[0];
+  }
 
-    for (const s of subjects) {
-      if (s.keys.some(k => n.includes(k))) return s.id;
-    }
+  function isSet(pdf) {
+    return pdf.path.toLowerCase().includes("/paper-set/") ||
+      /paper[\s._-]*set|set[\s._-]*paper/i.test(pdf.name);
+  }
+
+  function subjectOf(path) {
+    const folder = path.split("/")[1].toLowerCase();
+
+    if (folder === "account") return "account";
+    if (folder === "statistics") return "statistics";
+    if (folder === "ba") return "ba";
+    if (folder === "sp") return "sp";
+    if (folder === "english") return "english";
+    if (folder === "hindi") return "hindi";
+    if (folder === "economics") return "economics";
 
     return "";
-  }
-
-  function isPaperSet(name) {
-    return /paper[\s._-]*set|set[\s._-]*paper|set[\s._-]*\d/i.test(name);
-  }
-
-  function getYear(name) {
-    const match = name.match(/20\d{2}/);
-    return match ? match[0] : "Other";
-  }
-
-  function formatSize(bytes) {
-    if (!bytes) return "PDF";
-    return bytes >= 1048576
-      ? (bytes / 1048576).toFixed(1) + " MB"
-      : (bytes / 1024).toFixed(0) + " KB";
   }
 
   function addStyles() {
@@ -71,15 +74,14 @@
         gap:10px;margin-bottom:16px;
       }
       #pdf-library .pdf-category {
-        padding:14px 8px;border-radius:12px;
+        padding:14px 5px;border-radius:12px;
         border:1px solid var(--border-color,#ddd);
         background:var(--card-bg,#fff);
         color:inherit;font-weight:700;font-size:14px;
-        text-align:center;cursor:pointer;
       }
       #pdf-library .pdf-category.active {
-        background:var(--primary,#2563eb);
-        color:white;border-color:var(--primary,#2563eb);
+        background:var(--primary,#7040a0);
+        color:white;
       }
       #pdf-library .pdf-controls {
         display:grid;grid-template-columns:1fr 1fr;
@@ -115,14 +117,16 @@
         flex:1;text-align:center;padding:10px 5px;
         border-radius:9px;text-decoration:none;
         font-size:13px;font-weight:700;
-        background:var(--primary,#2563eb);color:white;
+        background:var(--primary,#7040a0);color:white;
       }
-      #pdf-library .pdf-actions a:last-child {background:#16834a;}
+      #pdf-library .pdf-actions a:last-child {
+        background:#16834a;
+      }
       #pdf-library .pdf-more {
         width:100%;margin-top:14px;padding:12px;
         border:0;border-radius:10px;
-        background:var(--primary,#2563eb);
-        color:white;font-weight:700;
+        background:var(--primary,#7040a0);color:white;
+        font-weight:700;
       }
       #pdf-library .pdf-status {
         padding:15px;text-align:center;color:var(--muted,#777);
@@ -141,17 +145,14 @@
     section.innerHTML = `
       <h2 class="pdf-heading">📚 PDF Library</h2>
       <div class="pdf-subtitle">GSEB Commerce • Class 12</div>
-
       <div class="pdf-categories"></div>
 
       <div class="pdf-controls">
         <input class="pdf-search" type="search"
           placeholder="🔍 PDF खोजें...">
-
         <select class="pdf-year">
           <option value="">All Years</option>
         </select>
-
         <select class="pdf-type">
           <option value="">All Papers</option>
           <option value="paper">Paper</option>
@@ -170,101 +171,82 @@
 
     const categories = section.querySelector(".pdf-categories");
 
-    const options = [
-      ...subjects,
-      { id: "paper-set", name: "Paper Set", icon: "📚" }
-    ];
-
-    options.forEach(item => {
+    subjects.forEach(([id, label]) => {
       const button = document.createElement("button");
-      button.type = "button";
       button.className = "pdf-category";
-      button.textContent = item.icon + " " + item.name;
+      button.type = "button";
+      button.textContent = label;
 
       button.addEventListener("click", () => {
-        activeCategory = item.id;
-        visibleCount = PER_PAGE;
-        updateActiveCategory();
+        active = id;
+        count = PER_PAGE;
+        updateButtons();
         render();
       });
 
       categories.appendChild(button);
     });
 
-    section.querySelector(".pdf-search")
-      .addEventListener("input", () => {
-        visibleCount = PER_PAGE;
-        render();
-      });
+    section.querySelector(".pdf-search").addEventListener("input", () => {
+      count = PER_PAGE;
+      render();
+    });
 
-    section.querySelector(".pdf-year")
-      .addEventListener("change", () => {
-        visibleCount = PER_PAGE;
-        render();
-      });
+    section.querySelector(".pdf-year").addEventListener("change", () => {
+      count = PER_PAGE;
+      render();
+    });
 
-    section.querySelector(".pdf-type")
-      .addEventListener("change", () => {
-        visibleCount = PER_PAGE;
-        render();
-      });
+    section.querySelector(".pdf-type").addEventListener("change", () => {
+      count = PER_PAGE;
+      render();
+    });
 
-    section.querySelector(".pdf-more")
-      .addEventListener("click", () => {
-        visibleCount += PER_PAGE;
-        render();
-      });
+    section.querySelector(".pdf-more").addEventListener("click", () => {
+      count += PER_PAGE;
+      render();
+    });
 
-    updateActiveCategory();
+    updateButtons();
   }
 
-  function updateActiveCategory() {
+  function updateButtons() {
     if (!section) return;
 
-    section.querySelectorAll(".pdf-category").forEach(button => {
-      const name = button.textContent;
-      const item = [
-        ...subjects,
-        { id: "paper-set", name: "Paper Set", icon: "📚" }
-      ].find(x => name === x.icon + " " + x.name);
-
-      button.classList.toggle(
-        "active",
-        item && item.id === activeCategory
-      );
+    section.querySelectorAll(".pdf-category").forEach((button, i) => {
+      button.classList.toggle("active", subjects[i][0] === active);
     });
   }
 
-  function makeCard(asset) {
+  function makeCard(pdf) {
     const card = document.createElement("article");
     card.className = "pdf-card";
 
     const title = document.createElement("div");
     title.className = "pdf-file-title";
-    title.textContent = "📄 " + asset.name;
+    title.textContent = "📄 " + pdf.name;
 
-    const subject = subjects.find(s => s.id === getSubject(asset.name));
     const meta = document.createElement("div");
     meta.className = "pdf-meta";
     meta.textContent =
-      (subject ? subject.name : "Paper") + " • " +
-      (isPaperSet(asset.name) ? "Paper Set" : "Paper") + " • " +
-      getYear(asset.name) + " • " + formatSize(asset.size);
+      (isSet(pdf) ? "Paper Set" : "Paper") + " • " + yearOf(pdf.name);
 
     const actions = document.createElement("div");
     actions.className = "pdf-actions";
 
+    const url = RAW + pdf.path.split("/").map(encodeURIComponent).join("/");
+
     const read = document.createElement("a");
-    read.href = asset.browser_download_url;
+    read.href = url;
     read.target = "_blank";
     read.rel = "noopener noreferrer";
     read.textContent = "📖 Read PDF";
 
     const download = document.createElement("a");
-    download.href = asset.browser_download_url;
+    download.href = url;
     download.target = "_blank";
     download.rel = "noopener noreferrer";
-    download.download = asset.name;
+    download.download = pdf.name;
     download.textContent = "⬇ Download";
 
     actions.append(read, download);
@@ -274,67 +256,60 @@
 
   function updateYears() {
     const select = section.querySelector(".pdf-year");
-    const current = select.value;
+    const old = select.value;
 
-    const years = [...new Set(allPDFs.map(p => getYear(p.name)))]
+    const years = [...new Set(allPDFs.map(p => yearOf(p.name)))]
       .filter(y => y !== "Other")
       .sort((a, b) => b.localeCompare(a));
 
     select.innerHTML = '<option value="">All Years</option>';
 
-    years.forEach(year => {
+    years.forEach(y => {
       const option = document.createElement("option");
-      option.value = year;
-      option.textContent = year;
+      option.value = y;
+      option.textContent = y;
       select.appendChild(option);
     });
 
-    if (years.includes(current)) select.value = current;
+    if (years.includes(old)) select.value = old;
   }
 
   function render() {
     if (!section) return;
 
-    const search = section.querySelector(".pdf-search").value
-      .toLowerCase().trim();
+    const search = section.querySelector(".pdf-search").value.toLowerCase();
     const year = section.querySelector(".pdf-year").value;
     const type = section.querySelector(".pdf-type").value;
 
     const filtered = allPDFs.filter(pdf => {
-      const set = isPaperSet(pdf.name);
-      const subject = getSubject(pdf.name);
+      const set = isSet(pdf);
 
-      const categoryMatch =
-        activeCategory === "paper-set"
-          ? set
-          : activeCategory
-            ? subject === activeCategory && !set
-            : true;
+      const categoryMatch = active === "paper-set"
+        ? set
+        : subjectOf(pdf.path) === active && !set;
 
-      const typeMatch =
-        !type || (type === "set" ? set : !set);
+      const typeMatch = !type ||
+        (type === "set" ? set : !set);
 
       return categoryMatch &&
         typeMatch &&
-        (!year || getYear(pdf.name) === year) &&
+        (!year || yearOf(pdf.name) === year) &&
         pdf.name.toLowerCase().includes(search);
     });
 
     const grid = section.querySelector(".pdf-grid");
-    const status = section.querySelector(".pdf-status");
-    const more = section.querySelector(".pdf-more");
-
     grid.replaceChildren();
 
-    filtered.slice(0, visibleCount).forEach(pdf => {
+    filtered.slice(0, count).forEach(pdf => {
       grid.appendChild(makeCard(pdf));
     });
 
-    status.textContent = filtered.length
-      ? filtered.length + " PDF मिलीं"
-      : "इस Category में अभी PDF उपलब्ध नहीं है।";
+    section.querySelector(".pdf-status").textContent =
+      filtered.length ? filtered.length + " PDF मिलीं" :
+      "इस Category में अभी PDF उपलब्ध नहीं है।";
 
-    more.hidden = filtered.length <= visibleCount;
+    section.querySelector(".pdf-more").hidden =
+      filtered.length <= count;
   }
 
   async function loadPDFs() {
@@ -353,18 +328,29 @@
 
       if (!response.ok) throw new Error("GitHub API error");
 
-      const release = await response.json();
+      const data = await response.json();
 
-      allPDFs = (release.assets || []).filter(asset =>
-        asset.name.toLowerCase().endsWith(".pdf")
-      );
+      if (data.truncated) {
+        throw new Error("GitHub file list is too large");
+      }
+
+      allPDFs = (data.tree || [])
+        .filter(item =>
+          item.type === "blob" &&
+          item.path.startsWith("PDF/") &&
+          item.path.toLowerCase().endsWith(".pdf")
+        )
+        .map(item => ({
+          path: item.path,
+          name: item.path.split("/").pop()
+        }));
 
       updateYears();
       render();
 
     } catch (error) {
       section.querySelector(".pdf-status").textContent =
-        "PDF लोड नहीं हुई। Internet जाँचें और Refresh करें।";
+        "PDF लोड नहीं हुई। Internet या GitHub Folder जाँचें।";
       console.error("PDF Library:", error);
     } finally {
       loading = false;
@@ -374,16 +360,16 @@
   function start() {
     loadPDFs();
 
-    document.addEventListener("click", event => {
-      if (event.target.closest("#brand-home-btn")) {
-        setTimeout(loadPDFs, 500);
-      }
-    });
-
     setInterval(loadPDFs, 5 * 60 * 1000);
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) loadPDFs();
+    });
+
+    document.addEventListener("click", event => {
+      if (event.target.closest("#brand-home-btn")) {
+        setTimeout(loadPDFs, 500);
+      }
     });
   }
 
