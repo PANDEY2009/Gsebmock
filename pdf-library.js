@@ -22,7 +22,7 @@
   ];
 
   let allPDFs = [];
-  let active = "account";
+  let active = "";
   let count = PER_PAGE;
   let section;
   let loading = false;
@@ -55,83 +55,138 @@
 
     const style = document.createElement("style");
     style.id = "pdf-library-styles";
+
     style.textContent = `
       #pdf-library {
-        margin:22px 0;padding:16px;
+        margin:22px 0;
+        padding:16px;
         border-radius:18px;
         background:var(--card-bg,#fff);
         border:1px solid var(--border-color,#ddd);
       }
+
       #pdf-library .pdf-heading {
-        font-size:22px;font-weight:800;margin:0 0 5px;
+        font-size:22px;
+        font-weight:800;
+        margin:0 0 5px;
       }
+
       #pdf-library .pdf-subtitle {
-        color:var(--muted,#777);font-size:13px;margin-bottom:16px;
+        color:var(--muted,#777);
+        font-size:13px;
+        margin-bottom:16px;
       }
+
       #pdf-library .pdf-categories {
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:10px;margin-bottom:16px;
+        gap:10px;
+        margin-bottom:16px;
       }
+
       #pdf-library .pdf-category {
-        padding:14px 5px;border-radius:12px;
+        padding:14px 5px;
+        border-radius:12px;
         border:1px solid var(--border-color,#ddd);
         background:var(--card-bg,#fff);
-        color:inherit;font-weight:700;font-size:14px;
+        color:inherit;
+        font-weight:700;
+        font-size:14px;
       }
+
       #pdf-library .pdf-category.active {
         background:var(--primary,#7040a0);
         color:white;
       }
+
       #pdf-library .pdf-controls {
-        display:grid;grid-template-columns:1fr 1fr;
-        gap:9px;margin-bottom:14px;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:9px;
+        margin-bottom:14px;
       }
+
       #pdf-library .pdf-controls input,
       #pdf-library .pdf-controls select {
-        box-sizing:border-box;width:100%;min-width:0;
-        padding:11px;border-radius:9px;
+        box-sizing:border-box;
+        width:100%;
+        min-width:0;
+        padding:11px;
+        border-radius:9px;
         border:1px solid var(--border-color,#ddd);
-        background:var(--card-bg,#fff);color:inherit;
+        background:var(--card-bg,#fff);
+        color:inherit;
       }
-      #pdf-library .pdf-search {grid-column:1/-1;}
+
+      #pdf-library .pdf-search {
+        grid-column:1/-1;
+      }
+
       #pdf-library .pdf-grid {
-        display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
         gap:12px;
       }
+
       #pdf-library .pdf-card {
         border:1px solid var(--border-color,#ddd);
-        border-radius:13px;padding:14px;
-        display:flex;flex-direction:column;gap:10px;
+        border-radius:13px;
+        padding:14px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
       }
+
       #pdf-library .pdf-file-title {
-        font-weight:700;overflow-wrap:anywhere;
+        font-weight:700;
+        overflow-wrap:anywhere;
       }
+
       #pdf-library .pdf-meta {
-        font-size:12px;color:var(--muted,#777);
+        font-size:12px;
+        color:var(--muted,#777);
       }
+
       #pdf-library .pdf-actions {
-        display:flex;gap:8px;margin-top:auto;
+        display:flex;
+        gap:8px;
+        margin-top:auto;
       }
+
       #pdf-library .pdf-actions a {
-        flex:1;text-align:center;padding:10px 5px;
-        border-radius:9px;text-decoration:none;
-        font-size:13px;font-weight:700;
-        background:var(--primary,#7040a0);color:white;
+        flex:1;
+        text-align:center;
+        padding:10px 5px;
+        border-radius:9px;
+        text-decoration:none;
+        font-size:13px;
+        font-weight:700;
+        background:var(--primary,#7040a0);
+        color:white;
       }
+
       #pdf-library .pdf-actions a:last-child {
         background:#16834a;
       }
+
       #pdf-library .pdf-more {
-        width:100%;margin-top:14px;padding:12px;
-        border:0;border-radius:10px;
-        background:var(--primary,#7040a0);color:white;
+        width:100%;
+        margin-top:14px;
+        padding:12px;
+        border:0;
+        border-radius:10px;
+        background:var(--primary,#7040a0);
+        color:white;
         font-weight:700;
       }
+
       #pdf-library .pdf-status {
-        padding:15px;text-align:center;color:var(--muted,#777);
+        padding:15px;
+        text-align:center;
+        color:var(--muted,#777);
       }
     `;
+
     document.head.appendChild(style);
   }
 
@@ -150,9 +205,11 @@
       <div class="pdf-controls">
         <input class="pdf-search" type="search"
           placeholder="🔍 PDF खोजें...">
+
         <select class="pdf-year">
           <option value="">All Years</option>
         </select>
+
         <select class="pdf-type">
           <option value="">All Papers</option>
           <option value="paper">Paper</option>
@@ -160,12 +217,17 @@
         </select>
       </div>
 
-      <div class="pdf-status">PDF लोड हो रही हैं...</div>
+      <div class="pdf-status">
+        PDF देखने के लिए पहले Subject चुनें।
+      </div>
+
       <div class="pdf-grid"></div>
+
       <button class="pdf-more" hidden>Load More</button>
     `;
 
     const hero = home.querySelector(".hero-card");
+
     if (hero) hero.insertAdjacentElement("afterend", section);
     else home.appendChild(section);
 
@@ -173,6 +235,7 @@
 
     subjects.forEach(([id, label]) => {
       const button = document.createElement("button");
+
       button.className = "pdf-category";
       button.type = "button";
       button.textContent = label;
@@ -251,6 +314,7 @@
 
     actions.append(read, download);
     card.append(title, meta, actions);
+
     return card;
   }
 
@@ -277,6 +341,18 @@
   function render() {
     if (!section) return;
 
+    const grid = section.querySelector(".pdf-grid");
+    const status = section.querySelector(".pdf-status");
+    const more = section.querySelector(".pdf-more");
+
+    grid.replaceChildren();
+
+    if (!active) {
+      status.textContent = "PDF देखने के लिए पहले Subject चुनें।";
+      more.hidden = true;
+      return;
+    }
+
     const search = section.querySelector(".pdf-search").value.toLowerCase();
     const year = section.querySelector(".pdf-year").value;
     const type = section.querySelector(".pdf-type").value;
@@ -297,26 +373,24 @@
         pdf.name.toLowerCase().includes(search);
     });
 
-    const grid = section.querySelector(".pdf-grid");
-    grid.replaceChildren();
-
     filtered.slice(0, count).forEach(pdf => {
       grid.appendChild(makeCard(pdf));
     });
 
-    section.querySelector(".pdf-status").textContent =
-      filtered.length ? filtered.length + " PDF मिलीं" :
-      "इस Category में अभी PDF उपलब्ध नहीं है।";
+    status.textContent = filtered.length
+      ? filtered.length + " PDF मिलीं"
+      : "इस Category में अभी PDF उपलब्ध नहीं है।";
 
-    section.querySelector(".pdf-more").hidden =
-      filtered.length <= count;
+    more.hidden = filtered.length <= count;
   }
 
   async function loadPDFs() {
     const home = document.getElementById("view-home");
+
     if (!home || loading) return;
 
     loading = true;
+
     addStyles();
     createSection(home);
 
@@ -351,7 +425,9 @@
     } catch (error) {
       section.querySelector(".pdf-status").textContent =
         "PDF लोड नहीं हुई। Internet या GitHub Folder जाँचें।";
+
       console.error("PDF Library:", error);
+
     } finally {
       loading = false;
     }
