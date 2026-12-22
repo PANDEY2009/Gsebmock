@@ -2,12 +2,8 @@
 (function () {
   "use strict";
 
-  const API =
-    "https://api.github.com/repos/PANDEY2009/Gsebmock/git/trees/main?recursive=1";
-
-  const RAW =
-    "https://raw.githubusercontent.com/PANDEY2009/Gsebmock/main/";
-
+  const API = "https://api.github.com/repos/PANDEY2009/Gsebmock/git/trees/main?recursive=1";
+  const RAW = "https://raw.githubusercontent.com/PANDEY2009/Gsebmock/main/";
   const PER_PAGE = 5;
 
   const subjects = [
@@ -24,7 +20,7 @@
   let allPDFs = [];
   let active = "";
   let count = PER_PAGE;
-  let section;
+  let section = null;
   let loading = false;
 
   function yearOf(name) {
@@ -37,17 +33,9 @@
   }
 
   function subjectOf(path) {
-    const folder = path.split("/")[1].toLowerCase();
-
-    if (folder === "account") return "account";
-    if (folder === "statistics") return "statistics";
-    if (folder === "ba") return "ba";
-    if (folder === "sp") return "sp";
-    if (folder === "english") return "english";
-    if (folder === "hindi") return "hindi";
-    if (folder === "economics") return "economics";
-
-    return "";
+    const folder = path.split("/")[1]?.toLowerCase();
+    return subjects.some(s => s[0] === folder && folder !== "paper-set")
+      ? folder : "";
   }
 
   function addStyles() {
@@ -55,7 +43,6 @@
 
     const style = document.createElement("style");
     style.id = "pdf-library-styles";
-
     style.textContent = `
       #pdf-library {
         margin:22px 0;
@@ -64,26 +51,22 @@
         background:var(--card-bg,#fff);
         border:1px solid var(--border-color,#ddd);
       }
-
       #pdf-library .pdf-heading {
         font-size:22px;
         font-weight:800;
         margin:0 0 5px;
       }
-
       #pdf-library .pdf-subtitle {
         color:var(--muted,#777);
         font-size:13px;
         margin-bottom:16px;
       }
-
       #pdf-library .pdf-categories {
         display:grid;
         grid-template-columns:repeat(2,minmax(0,1fr));
         gap:10px;
         margin-bottom:16px;
       }
-
       #pdf-library .pdf-category {
         padding:14px 5px;
         border-radius:12px;
@@ -93,19 +76,16 @@
         font-weight:700;
         font-size:14px;
       }
-
       #pdf-library .pdf-category.active {
         background:var(--primary,#7040a0);
         color:white;
       }
-
       #pdf-library .pdf-controls {
         display:grid;
         grid-template-columns:1fr 1fr;
         gap:9px;
         margin-bottom:14px;
       }
-
       #pdf-library .pdf-controls input,
       #pdf-library .pdf-controls select {
         box-sizing:border-box;
@@ -117,17 +97,14 @@
         background:var(--card-bg,#fff);
         color:inherit;
       }
-
       #pdf-library .pdf-search {
         grid-column:1/-1;
       }
-
       #pdf-library .pdf-grid {
         display:grid;
         grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
         gap:12px;
       }
-
       #pdf-library .pdf-card {
         border:1px solid var(--border-color,#ddd);
         border-radius:13px;
@@ -136,23 +113,19 @@
         flex-direction:column;
         gap:10px;
       }
-
       #pdf-library .pdf-file-title {
         font-weight:700;
         overflow-wrap:anywhere;
       }
-
       #pdf-library .pdf-meta {
         font-size:12px;
         color:var(--muted,#777);
       }
-
       #pdf-library .pdf-actions {
         display:flex;
         gap:8px;
         margin-top:auto;
       }
-
       #pdf-library .pdf-actions a {
         flex:1;
         text-align:center;
@@ -164,11 +137,9 @@
         background:var(--primary,#7040a0);
         color:white;
       }
-
       #pdf-library .pdf-actions a:last-child {
         background:#16834a;
       }
-
       #pdf-library .pdf-more {
         width:100%;
         margin-top:14px;
@@ -179,14 +150,12 @@
         color:white;
         font-weight:700;
       }
-
       #pdf-library .pdf-status {
         padding:15px;
         text-align:center;
         color:var(--muted,#777);
       }
     `;
-
     document.head.appendChild(style);
   }
 
@@ -196,38 +165,27 @@
 
     section = document.createElement("section");
     section.id = "pdf-library";
-
     section.innerHTML = `
       <h2 class="pdf-heading">📚 PDF Library</h2>
       <div class="pdf-subtitle">GSEB Commerce • Class 12</div>
       <div class="pdf-categories"></div>
-
       <div class="pdf-controls">
-        <input class="pdf-search" type="search"
-          placeholder="🔍 PDF खोजें...">
-
+        <input class="pdf-search" type="search" placeholder="🔍 PDF खोजें...">
         <select class="pdf-year">
           <option value="">All Years</option>
         </select>
-
         <select class="pdf-type">
           <option value="">All Papers</option>
           <option value="paper">Paper</option>
           <option value="set">Paper Set</option>
         </select>
       </div>
-
-      <div class="pdf-status">
-        PDF देखने के लिए पहले Subject चुनें।
-      </div>
-
+      <div class="pdf-status">PDF देखने के लिए Subject चुनें या Search करें।</div>
       <div class="pdf-grid"></div>
-
       <button class="pdf-more" hidden>Load More</button>
     `;
 
     const hero = home.querySelector(".hero-card");
-
     if (hero) hero.insertAdjacentElement("afterend", section);
     else home.appendChild(section);
 
@@ -235,13 +193,12 @@
 
     subjects.forEach(([id, label]) => {
       const button = document.createElement("button");
-
       button.className = "pdf-category";
       button.type = "button";
       button.textContent = label;
 
       button.addEventListener("click", () => {
-        active = id;
+        active = active === id ? "" : id;
         count = PER_PAGE;
         updateButtons();
         render();
@@ -275,7 +232,6 @@
 
   function updateButtons() {
     if (!section) return;
-
     section.querySelectorAll(".pdf-category").forEach((button, i) => {
       button.classList.toggle("active", subjects[i][0] === active);
     });
@@ -291,8 +247,7 @@
 
     const meta = document.createElement("div");
     meta.className = "pdf-meta";
-    meta.textContent =
-      (isSet(pdf) ? "Paper Set" : "Paper") + " • " + yearOf(pdf.name);
+    meta.textContent = (isSet(pdf) ? "Paper Set" : "Paper") + " • " + yearOf(pdf.name);
 
     const actions = document.createElement("div");
     actions.className = "pdf-actions";
@@ -314,7 +269,6 @@
 
     actions.append(read, download);
     card.append(title, meta, actions);
-
     return card;
   }
 
@@ -345,52 +299,47 @@
     const status = section.querySelector(".pdf-status");
     const more = section.querySelector(".pdf-more");
 
+    const search = section.querySelector(".pdf-search").value.trim().toLowerCase();
+    const year = section.querySelector(".pdf-year").value;
+    const type = section.querySelector(".pdf-type").value;
+
     grid.replaceChildren();
 
-    if (!active) {
-      status.textContent = "PDF देखने के लिए पहले Subject चुनें।";
+    if (!active && !search && !year && !type) {
+      status.textContent = "PDF देखने के लिए Subject चुनें या Search करें।";
       more.hidden = true;
       return;
     }
 
-    const search = section.querySelector(".pdf-search").value.toLowerCase();
-    const year = section.querySelector(".pdf-year").value;
-    const type = section.querySelector(".pdf-type").value;
-
     const filtered = allPDFs.filter(pdf => {
       const set = isSet(pdf);
 
-      const categoryMatch = active === "paper-set"
-        ? set
-        : subjectOf(pdf.path) === active && !set;
+      const categoryMatch = !active ||
+        (active === "paper-set"
+          ? set
+          : subjectOf(pdf.path) === active && !set);
 
-      const typeMatch = !type ||
-        (type === "set" ? set : !set);
+      const typeMatch = !type || (type === "set" ? set : !set);
+      const yearMatch = !year || yearOf(pdf.name) === year;
+      const searchMatch = !search || pdf.name.toLowerCase().includes(search);
 
-      return categoryMatch &&
-        typeMatch &&
-        (!year || yearOf(pdf.name) === year) &&
-        pdf.name.toLowerCase().includes(search);
+      return categoryMatch && typeMatch && yearMatch && searchMatch;
     });
 
-    filtered.slice(0, count).forEach(pdf => {
-      grid.appendChild(makeCard(pdf));
-    });
+    filtered.slice(0, count).forEach(pdf => grid.appendChild(makeCard(pdf)));
 
     status.textContent = filtered.length
       ? filtered.length + " PDF मिलीं"
-      : "इस Category में अभी PDF उपलब्ध नहीं है।";
+      : "कोई PDF नहीं मिली।";
 
     more.hidden = filtered.length <= count;
   }
 
   async function loadPDFs() {
     const home = document.getElementById("view-home");
-
     if (!home || loading) return;
 
     loading = true;
-
     addStyles();
     createSection(home);
 
@@ -400,13 +349,10 @@
         headers: { Accept: "application/vnd.github+json" }
       });
 
-      if (!response.ok) throw new Error("GitHub API error");
+      if (!response.ok) throw new Error("GitHub API error: " + response.status);
 
       const data = await response.json();
-
-      if (data.truncated) {
-        throw new Error("GitHub file list is too large");
-      }
+      if (data.truncated) throw new Error("GitHub file list is too large");
 
       allPDFs = (data.tree || [])
         .filter(item =>
@@ -425,7 +371,6 @@
     } catch (error) {
       section.querySelector(".pdf-status").textContent =
         "PDF लोड नहीं हुई। Internet या GitHub Folder जाँचें।";
-
       console.error("PDF Library:", error);
 
     } finally {
