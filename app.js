@@ -4406,50 +4406,116 @@
       $("ann-poll-opts-wrap").classList.add("hidden");
       $("ann-publish-btn").textContent = "📢 प्रसारित करें (Publish)";
     });
-    $("admin-ann-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const editId = ($("ann-edit-id").value || "").trim();
-      const type = $("ann-type").value;
-      const title = ($("ann-title").value || "").trim();
-      const body = ($("ann-body").value || "").trim();
-      const badge = ($("ann-badge").value || "").trim();
-      const active = $("ann-active-cb").checked;
-      const options = [0, 1, 2, 3].map((i) => ($(`ann-opt-${i}`).value || "").trim()).filter(Boolean);
+    
+$("admin-ann-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
 
-      if (title.length < 2) {
-        showToast("कृपया सूचना या पोल का शीर्षक लिखें!");
-        return;
-      }
-      if (type === "poll" && options.length < 2) {
-        showToast("पोल के लिए कम से कम 2 विकल्प भरें!");
-        return;
-      }
+  const editId = ($("ann-edit-id").value || "").trim();
+  const type = $("ann-type").value;
+  const title = ($("ann-title").value || "").trim();
+  const body = ($("ann-body").value || "").trim();
+  const badge = ($("ann-badge").value || "").trim();
+  const active = $("ann-active-cb").checked;
 
-      const prevAnn = editId ? allAnnouncements.find((a) => a.id === editId) : null;
-      const nextVersion = prevAnn ? (Number(prevAnn.version) || 1) + 1 : 1;
+  const options = [0, 1, 2, 3]
+    .map((i) => ($(`ann-opt-${i}`).value || "").trim())
+    .filter(Boolean);
 
-      try {
-        await window.CLOUD_AUTH.publishAnnouncement({
-          id: editId || `ann_${Date.now()}`,
-          type,
-          badge,
-          title,
-          body,
-          options,
-          active,
-          version: nextVersion,
-        });
-        $("ann-edit-id").value = "";
-        $("admin-ann-form").reset();
-        $("ann-active-cb").checked = true;
-        $("ann-poll-opts-wrap").classList.add("hidden");
-        $("ann-publish-btn").textContent = "📢 प्रसारित करें (Publish)";
-        showToast("सूचना / पोल सफलतापूर्वक प्रसारित हुआ!");
-        await renderAdminView();
-      } catch (err) {
-        showToast(window.CLOUD_AUTH.translateAuthError(err));
-      }
+  if (title.length < 2) {
+    showToast("कृपया सूचना या पोल का शीर्षक लिखें!");
+    return;
+  }
+
+  if (type === "poll" && options.length < 2) {
+    showToast("पोल के लिए कम से कम 2 विकल्प भरें!");
+    return;
+  }
+
+  const prevAnn = editId
+    ? allAnnouncements.find((a) => a.id === editId)
+    : null;
+
+  const nextVersion = prevAnn
+    ? (Number(prevAnn.version) || 1) + 1
+    : 1;
+
+  const btn = $("ann-publish-btn");
+  btn.disabled = true;
+
+  try {
+    // Firebase पर सूचना Publish
+    await window.CLOUD_AUTH.publishAnnouncement({
+      id: editId || `ann_${Date.now()}`,
+      type,
+      badge,
+      title,
+      body,
+      options,
+      active,
+      version: nextVersion,
     });
+
+    $("ann-edit-id").value = "";
+    $("admin-ann-form").reset();
+    $("ann-active-cb").checked = true;
+    $("ann-poll-opts-wrap").classList.add("hidden");
+    btn.textContent = "📢 प्रसारित करें (Publish)";
+
+    showToast("सूचना सफलतापूर्वक प्रकाशित हुई!");
+
+    // Push Notification भेजें
+    if (active) {
+      try {
+        const user = window.CLOUD_AUTH.getCurrentUser();
+
+        if (!user) {
+          throw new Error("Admin Login नहीं मिला");
+        }
+
+        const idToken = await user.getIdToken();
+
+        const response = await fetch("/api/send-notification", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + idToken
+          },
+          body: JSON.stringify({
+            action: "send",
+            title: title,
+            body: body || "GSEB Commerce पर नया अपडेट उपलब्ध है।"
+          })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || "Push Notification नहीं भेजा गया"
+          );
+        }
+
+        showToast(
+          `📱 भेजे गए: ${result.sent}, असफल: ${result.failed}`
+        );
+
+      } catch (pushError) {
+        console.error("Push Error:", pushError);
+        showToast(
+          "सूचना प्रकाशित हुई, लेकिन Push Notification में समस्या आई।"
+        );
+      }
+    }
+
+    await renderAdminView();
+
+  } catch (err) {
+    showToast(window.CLOUD_AUTH.translateAuthError(err));
+  } finally {
+    btn.disabled = false;
+  }
+});
+
 
     // Notification Bar & Popup Modal Events
     $("notice-bell-btn").addEventListener("click", () => openBroadcastPopup(null));
