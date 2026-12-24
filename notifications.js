@@ -6,42 +6,48 @@
     "BGaL8VUl_WhwN1vw600ls2Aj2kjUY1oGSZjyQ2HxF72C4YrB96jZu0TLcVbzUBpxdr3Cp2xLDVQ_Ykaz4i1ncxg";
 
   const appShell = document.getElementById("app-shell");
-  if (!appShell) return;
+  const topbarRight = document.querySelector(".topbar-right");
+  const moreMenuWrap = document.getElementById("more-menu-wrap");
 
+  if (!appShell || !topbarRight || !moreMenuWrap) return;
+
+  // Header Bell Button
   const button = document.createElement("button");
   button.type = "button";
-  button.textContent = "🔔 Notification चालू करें";
+  button.id = "fcm-push-btn";
+  button.className = "icon-btn";
+  button.textContent = "🔔";
+  button.title = "Push Notification चालू करें";
+  button.setAttribute("aria-label", "Push Notification चालू करें");
 
   Object.assign(button.style, {
-    position: "fixed",
-    right: "16px",
-    bottom: "18px",
-    zIndex: "99999",
-    padding: "12px 16px",
-    border: "0",
-    borderRadius: "24px",
-    background: "#2563eb",
-    color: "#fff",
-    fontSize: "14px",
-    fontWeight: "600",
-    boxShadow: "0 3px 12px #0003",
-    cursor: "pointer",
-    display: "none"
+    width: "42px",
+    height: "42px",
+    minWidth: "42px",
+    fontSize: "21px",
+    marginRight: "8px",
+    display: "none",
+    position: "relative",
+    cursor: "pointer"
   });
 
-  appShell.appendChild(button);
+  // Three-dot menu के ठीक पहले Bell
+  topbarRight.insertBefore(button, moreMenuWrap);
 
   function updateButton() {
     const user = window.CLOUD_AUTH?.getCurrentUser();
-    const loggedIn = user && !appShell.classList.contains("hidden");
+    const loggedIn =
+      Boolean(user) && !appShell.classList.contains("hidden");
 
-    button.style.display = loggedIn ? "block" : "none";
+    button.style.display = loggedIn ? "inline-flex" : "none";
 
-    if (loggedIn && "Notification" in window &&
+    if ("Notification" in window &&
         Notification.permission === "granted") {
-      button.textContent = "🔔 Notifications चालू हैं";
+      button.title = "Notifications चालू हैं";
+      button.setAttribute("aria-label", "Notifications चालू हैं");
     } else {
-      button.textContent = "🔔 Notification चालू करें";
+      button.title = "Push Notification चालू करें";
+      button.setAttribute("aria-label", "Push Notification चालू करें");
     }
   }
 
@@ -67,6 +73,17 @@
         throw new Error("HTTPS वेबसाइट पर ही Notification चालू होगा।");
       }
 
+      if (Notification.permission === "denied") {
+        alert(
+          "आपने पहले Notification Block किया है। " +
+          "Browser की Site Settings में जाकर इसे Allow करें।"
+        );
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "⏳";
+
       const permission = await Notification.requestPermission();
 
       if (permission !== "granted") {
@@ -74,12 +91,10 @@
         return;
       }
 
-      button.disabled = true;
-      button.textContent = "कृपया इंतज़ार करें...";
-
-      const registration = await navigator.serviceWorker.register(
-        "/firebase-messaging-sw.js"
-      );
+      const registration =
+        await navigator.serviceWorker.register(
+          "/firebase-messaging-sw.js"
+        );
 
       const base =
         "https://www.gstatic.com/firebasejs/11.6.0";
@@ -118,18 +133,27 @@
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(result.error || "Token सेव नहीं हुआ।");
+        throw new Error(
+          result.error || "Token Firebase में सेव नहीं हुआ।"
+        );
       }
 
-      alert("Notification सफलतापूर्वक चालू हो गया! 🔔");
-      button.textContent = "🔔 Notifications चालू हैं";
+      button.textContent = "🔔";
+      button.title = "Notifications चालू हैं";
+
+      alert("Push Notification सफलतापूर्वक चालू हो गया!");
 
     } catch (error) {
       console.error("FCM Error:", error);
-      alert("Notification चालू नहीं हुआ: " + error.message);
-      button.textContent = "🔔 फिर कोशिश करें";
+
+      alert(
+        "Notification चालू नहीं हुआ: " + error.message
+      );
+
     } finally {
       button.disabled = false;
+      button.textContent = "🔔";
+      updateButton();
     }
   });
 })();
